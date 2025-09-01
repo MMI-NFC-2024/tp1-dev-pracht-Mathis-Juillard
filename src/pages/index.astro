@@ -33,3 +33,10 @@ const scatterOptions = {
   color: { legend: true },
 };
 ---
+<section style="max-width: 980px; margin: 2rem auto; font-family: system-ui, sans-serif;">
+  <h1>Scatterplot (couleur = espèce)</h1>
+  <p style="opacity:.7; margin:-.5rem 0 1.25rem;">
+    Données chargées : {data.length} lignes
+  </p>
+  <PlotFigure options={scatterOptions} />
+</section>
