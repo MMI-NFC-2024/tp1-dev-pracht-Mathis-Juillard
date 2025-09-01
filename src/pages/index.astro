@@ -10,3 +10,26 @@ const data = penguins.filter(
     d.culmen_depth_mm != null
 );
 
+const scatterOptions = {
+  width: 860,
+  height: 480,
+  marginLeft: 60,
+  marginBottom: 50,
+  marks: [
+    Plot.ruleX(data, { x: "culmen_length_mm", strokeOpacity: 0.08 }),
+    Plot.ruleY(data, { y: "culmen_depth_mm", strokeOpacity: 0.08 }),
+    Plot.dot(data, {
+      x: "culmen_length_mm",
+      y: "culmen_depth_mm",
+      stroke: "species",
+      fill: "species",
+      r: 3.5,
+      opacity: 0.85,
+      tip: true,
+    }),
+  ],
+  x: { label: "Culmen length (mm)" },
+  y: { label: "Culmen depth (mm)" },
+  color: { legend: true },
+};
+---
