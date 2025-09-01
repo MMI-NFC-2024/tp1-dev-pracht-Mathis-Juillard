@@ -1,0 +1,12 @@
+---
+import PlotFigure from "../components/PlotFigure.astro";
+import * as Plot from "@observablehq/plot";
+import penguins from "../assets/untitled.json";
+
+const data = penguins.filter(
+  (d) =>
+    d.species &&
+    d.culmen_length_mm != null &&
+    d.culmen_depth_mm != null
+);
+
