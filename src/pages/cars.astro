@@ -1,0 +1,45 @@
+---
+import Layout from "../layouts/Layout.astro";
+import PlotFigure from "../components/PlotFigure.astro";
+import * as Plot from "@observablehq/plot";
+import carsRaw from "../assets/cars.json"; 
+
+const rows = carsRaw.map(d => ({
+  name: d.name,
+  mpg: d["economy (mpg)"] ?? null,
+  cylinders: d.cylinders ?? null,
+  displacement: d["displacement (cc)"] ?? null,
+  hp: d["power (hp)"] ?? null,
+  weight: d["weight (lb)"] ?? null,
+  zeroTo60: d["0-60 mph (s)"] ?? null,
+  year: d.year ?? null,
+}));
+
+
+const scatterData = rows.filter(r => r.mpg != null && r.hp != null && r.weight != null && r.cylinders != null);
+
+const cylindersDomain = [...new Set(scatterData.map(d => d.cylinders))].sort((a,b)=>a-b).map(String);
+
+
+const histData = rows.filter(r => r.mpg != null);
+const histOptions = {
+  width: 920,
+  height: 340,
+  marks: [
+    Plot.rectY(histData, Plot.binX({ y: "count" }, { x: "mpg", tip: true })),
+    Plot.ruleY([0])
+  ],
+  x: { label: "MPG (miles per gallon)" },
+  y: { label: "Effectif" }
+};
+
+
+---
+
+<Layout title="Voitures — Graphiques">
+  <h1 class="text-3xl font-bold mb-2">Voitures — Graphiques</h1>
+  <p class="text-gray-500 mb-6">Total lignes : {rows.length}</p>
+
+  <h2 class="text-2xl font-semibold mt-10 mb-2">Distribution des MPG</h2>
+  <PlotFigure options={histOptions} />
+</Layout>
